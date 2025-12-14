@@ -1,0 +1,76 @@
+package cs2030s.fp;
+
+import java.util.NoSuchElementException;
+
+public abstract class Maybe<T> {
+    private Maybe() {}
+
+    private static final None NONE = new None();
+
+    public static <T> Maybe<T> none() {
+        return (Maybe<T>) NONE;
+    }
+
+    public static <T> Maybe<T> some(T value) {
+        return value != null ? new Some<>(value) : none();
+    }
+    
+    public static <T> Maybe<T> fromNullable(T value) {
+        return value != null ? some(value) : none();
+    }
+
+    protected abstract T get();
+
+    public abstract Maybe<T> filter(BooleanCondition<? super T> condition);
+    
+    public abstract <U> Maybe<U> flatMap(Transformer<? super T, ? extends Maybe<? extends U>> transformer);
+
+    // equals() implementation goes here...
+
+    private static class None extends Maybe<Object> {
+        private None() {}
+
+        @Override
+        protected Object get() {
+            throw new NoSuchElementException("No value present");
+        }
+
+        @Override
+        public Maybe<Object> filter(BooleanCondition<? super Object> condition) {
+            return this;
+        }
+        
+        @Override
+        public <U> Maybe<U> flatMap(Transformer<? super Object, ? extends Maybe<? extends U>> transformer) {
+            return Maybe.none();
+        }
+    }
+
+    private static class Some<T> extends Maybe<T> {
+        private final T value;
+
+        private Some(T value) {
+            this.value = value;
+        }
+
+        @Override
+        protected T get() {
+            return value;
+        }
+
+        @Override
+        public Maybe<T> filter(BooleanCondition<? super T> condition) {
+            if (value != null && !condition.test(value)) {
+                return Maybe.none();
+            } else {
+                return this;
+            }
+        }
+        
+        @Override
+        public <U> Maybe<U> flatMap(Transformer<? super T, ? extends Maybe<? extends U>> transformer) {
+            @SuppressWarnings("unchecked")
+		Maybe<U> transformedContent = (Maybe<U>)trans.transform(this.content)
+        }
+    }
+}

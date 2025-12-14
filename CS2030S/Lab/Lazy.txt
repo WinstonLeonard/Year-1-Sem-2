@@ -1,0 +1,31 @@
+import java.util.Optional;
+
+public class Lazy<T> {
+
+    private final Producer<? extends T> producer;
+    private Optional<T> value;
+
+    private Lazy(Producer<? extends T> producer) {
+        this.producer = producer;
+        this.value = Optional.empty();
+    }
+
+    public static <T> Lazy<T> of(T value) {
+        return new Lazy<>(() -> value);
+    }
+
+    public static <T> Lazy<T> of(Producer<T> producer) {
+        return new Lazy<>(producer);
+    }
+
+    public T get() {
+        if (value == null) {
+            value = Optional.of(producer.produce());
+        }
+        return value.get();
+    }
+
+    public String toString() {
+        return value.map(String::valueOf).orElse("?");
+    }
+}

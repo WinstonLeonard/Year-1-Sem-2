@@ -1,0 +1,13 @@
+Week 1: Introduction
+Week 2: Class, Inheritance and Polymorphism
+Week 3: LSP and Interface
+Week 4: Exception and Nested Classes
+Week 5: Generics
+Week 6: Nested Class, Enum, etc
+Week 7: (Midterm :P)
+Week 8: Lambdas and Closures
+Week 9: Lazy Evaluation
+Week 10: Infinite List and Stream
+Week 11: Monad and Parallel Stream
+Week 12: Parallelization and Asynchronous
+Week 13: Recap
